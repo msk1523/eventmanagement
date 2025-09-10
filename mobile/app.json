@@ -1,0 +1,34 @@
+{
+  "expo": {
+    "name": "Campus Events",
+    "slug": "campus-events-mobile",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "resizeMode": "contain",
+      "backgroundColor": "#667eea"
+    },
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.campusevents.mobile"
+    },
+    "android": {
+      "package": "com.campusevents.mobile",
+      "permissions": [
+        "INTERNET",
+        "CAMERA"
+      ]
+    },
+    "web": {
+      "bundler": "metro"
+    },
+    "plugins": [],
+    "extra": {
+      "apiUrl": "http://192.168.0.220:8000/api/v1"
+    }
+  }
+}
