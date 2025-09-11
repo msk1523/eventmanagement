@@ -108,6 +108,10 @@ The backend provides comprehensive API documentation through Swagger UI, which i
 
 The API follows RESTful conventions and includes proper HTTP status codes and error messages. All endpoints include appropriate validation and error handling.
 
+AI Conversation
+
+The AI converstion with perplexity is mentioned in AIConversation.md file.
+
 Development Notes
 
 The system is designed to be easily extensible. New features can be added by extending the existing models and API endpoints. The modular structure makes it easy to maintain and update individual components.
