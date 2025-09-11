@@ -125,10 +125,10 @@ export default function LoginPage() {
 
           <div className="text-center">
             <p className="text-sm text-gray-600">
-              Demo accounts:{' '}
-              <span className="font-medium">admin@example.com / student@example.com</span>
+              Trial accounts:{' '}
+              <span className="font-medium">mskmss1516@gmail.com</span>
               <br />
-              Password: <span className="font-medium">password</span>
+              Password: <span className="font-medium">11112222</span>
             </p>
           </div>
         </form>

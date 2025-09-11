@@ -134,7 +134,8 @@ export default function EditEventPage() {
 
       await apiPut(`/events/${eventId}`, eventData)
       toast.success('Event updated successfully!')
-      router.push(`/events/${eventId}`)
+      // Use replace so the edit page is not kept in the history stack
+      router.replace(`/events/${eventId}`)
     } catch (error: any) {
       console.error('Failed to update event:', error)
       toast.error(error.response?.data?.detail || 'Failed to update event')
