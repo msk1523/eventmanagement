@@ -1,6 +1,6 @@
 Campus Event Management System
 
-This is a comprehensive event management platform designed specifically for educational institutions. The system allows administrators to create, manage, and monitor campus events while providing students with an easy way to discover and register for events.
+This is a comprehensive event management platform designed specifically for educational institutions. Through this platform (Web App for teachers and admin and Mobile App for students) the college event management will be very effective!
 
 Project Overview
 
