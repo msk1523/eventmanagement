@@ -44,19 +44,45 @@ First, navigate to the backend directory and create a virtual environment. This 
 
 The system uses SQLite, so no additional database setup is required. The database file will be created automatically when you first run the application. You can initialize the database with some sample data if needed.
 
-Start the backend server using uvicorn, which is included with FastAPI. The server will run on localhost port 8000 by default. You can access the API documentation at the provided URL to test the endpoints.
+Here are the commands to set up and run the backend:
+
+```bash
+cd backend
+python -m venv venv
+venv\Scripts\activate
+pip install -r requirements.txt
+uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+```
+
+The backend server will run on localhost port 8000 by default. You can access the API documentation at http://localhost:8000/docs to test the endpoints.
 
 Web Application Setup
 
 Navigate to the frontend directory and install the required Node.js packages using npm. The application uses Next.js, which provides server-side rendering and other modern web development features.
 
-Start the development server using npm run dev. The web application will be available in your browser at localhost port 3000. You can access the admin interface and start creating events.
+Here are the commands to set up and run the web application:
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+The web application will be available in your browser at http://localhost:3000. You can access the admin interface and start creating events.
 
 Mobile Application Setup
 
 Navigate to the flutter_mobile directory and install the Flutter dependencies using flutter pub get. Make sure you have Flutter installed and properly configured on your system.
 
-You can run the mobile application on an emulator or physical device using flutter run. The app will connect to the backend API to fetch event data and handle user authentication.
+Here are the commands to set up and run the mobile application:
+
+```bash
+cd flutter_mobile
+flutter pub get
+flutter run
+```
+
+You can run the mobile application on an emulator or physical device. The app will connect to the backend API to fetch event data and handle user authentication. Make sure the backend is running before starting the mobile app.
 
 Configuration
 
