@@ -6,6 +6,10 @@ Project Overview
 
 The system consists of three main components working together to provide a complete event management solution. The backend handles all the business logic and data management, the web application provides administrators with tools to manage events, and the mobile application gives students convenient access to events on their devices.
 
+Note - For backend=> direct to 'backend' folder
+For WebApp => direct to 'frontend' folder
+For Mobile Application => direct to 'flutter_mobile' folder
+
 Trial Accounts
 
 WebApp - (Email) mskmss1516@gmail.com
