@@ -28,11 +28,11 @@ An image of the project's wireframe is attached in this repository with the file
 
 Backend System
 
-The backend is built using FastAPI, a modern Python web framework that provides excellent performance and automatic API documentation. The system uses SQLite as the database, which makes it easy to set up and deploy without requiring a separate database server.
+The backend is done using FastAPI, a python web framework as it is an excellent solution for the structure we've planned. I've also used SQLite for the DB, as it is easier to setop and deploy without the need of a seperate DB server.
 
-Key features of the backend include user authentication and authorization, event management with different statuses like draft and published, registration tracking, and comprehensive API endpoints for all operations. The system supports different user roles including administrators and students, with appropriate access controls for each role.
+The backend has the following key features such as authentication and authorization, event mangement endpoints for smooth working of the application as required (check the wireframe for reference). It also has two different access features - student and admin. Students can register for an event and get tickets for the event they've registered for. They also get the list of all the events they've registered. 
+Admin has the access to add/create, manage and see the number of participants for each event. They can also get a detailed analytics for the event.
 
-The backend includes proper data validation, error handling, and security measures. All API endpoints are documented and can be tested using the built-in Swagger documentation that FastAPI provides automatically.
 
 <img width="1865" height="961" alt="image" src="https://github.com/user-attachments/assets/0363362e-e636-422e-b929-5a31a2d3a949" />
 Swagger API testing endpoint
@@ -40,11 +40,7 @@ Swagger API testing endpoint
 
 Web Application
 
-The web application is built using Next.js and provides administrators with a complete interface for managing the event management system. Administrators can create new events, edit existing events, view registration statistics, and manage user accounts.
-
-The interface is designed to be intuitive and efficient, allowing administrators to quickly perform common tasks. The system includes features like event status management, where events can be set to draft status during planning and then published when ready for student registration.
-
-The web application also includes reporting features that allow administrators to see which events are popular, track student participation, and generate reports for institutional planning purposes.
+The WebApp is developed using Next.js and gives administrators interface for managing the events. Admins can create new events, edit events, view registrations, and manage accounts.
 
 The following are the screenshots of the Web Application
 <img width="1891" height="863" alt="image" src="https://github.com/user-attachments/assets/c50ee809-68de-437b-b3cf-56af63611ee5" />
@@ -77,11 +73,9 @@ Event Reports and Analytics
 
 Mobile Application
 
-The mobile application is built using Flutter and provides students with easy access to campus events. Students can browse available events, view detailed information about each event, and register for events they want to attend.
+The mobile application is done using Flutter and gives students easy acess to college events. Students can check for available events, view information about eac and every event, and register for events they want to participate in.
 
-The mobile app includes features like digital tickets for registered events, which students can show at event entrances. The app also provides notifications about upcoming events and registration deadlines.
-
-Students can view their registration history and manage their event participation through the mobile application. The interface is designed to be user-friendly and accessible on various mobile devices.
+The mobile app also has features like digital tickets for events registered by the user and students can show at the start of their respective events.
 
 ![WhatsApp Image 2025-09-11 at 16 48 36_3ed84999](https://github.com/user-attachments/assets/f000d8a4-1e50-44fe-a0e9-cb08069562f1)
 Login Page
@@ -104,13 +98,16 @@ Digital ticket for each registered event
 
 Installation and Setup
 
-To get the system running, you'll need to set up each component separately. The backend needs Python and the required packages, the web application needs Node.js, and the mobile application needs Flutter development environment.
+To run the project, you'll need to set up each part separately. The backend uses Python and the related packages, the web application uses Node packages, and the mobile application uses Flutter environment.
 
 Backend Setup
 
-First, navigate to the backend directory and create a virtual environment. This helps keep the project dependencies separate from your system Python installation. Activate the virtual environment and install the required packages using pip.
+First, go/navigate  to the 'backend' directory in the project and create a virtual environment(venv). Activate the venv and install required packages using 
+```bash
+pip install
+```.
 
-The system uses SQLite, so no additional database setup is required. The database file will be created automatically when you first run the application. You can initialize the database with some sample data if needed.
+The project uses SQLite, so no extra external DB setup is needed. The DB file will be generated automatically when we first run the application.
 
 Here are the commands to set up and run the backend:
 
@@ -126,7 +123,7 @@ The backend server will run on localhost port 8000 by default. You can access th
 
 Web Application Setup
 
-Navigate to the frontend directory and install the required Node.js packages using npm. The application uses Next.js, which provides server-side rendering and other modern web development features.
+Go to the 'frontend' directory and install the node packages using npm. The application uses Next.js, it provides server-side rendering and other webapp features.
 
 Here are the commands to set up and run the web application:
 
@@ -136,11 +133,11 @@ npm install
 npm run dev
 ```
 
-The web application will be available in your browser at http://localhost:3000. You can access the admin interface and start creating events.
+The web application will be available in your browser at http://localhost:3000. You can access the admin portal and start creating, monitoring and managing events.
 
 Mobile Application Setup
 
-Navigate to the flutter_mobile directory and install the Flutter dependencies using flutter pub get. Make sure you have Flutter installed and properly configured on your system.
+Go to the 'flutter_mobile' directory and install the dependencies using flutter pub get. Make sure you have Flutter installed on your system.
 
 Here are the commands to set up and run the mobile application:
 
@@ -150,54 +147,4 @@ flutter pub get
 flutter run
 ```
 
-You can run the mobile application on an emulator or physical device. The app will connect to the backend API to fetch event data and handle user authentication. Make sure the backend is running before starting the mobile app.
-
-Configuration
-
-The system uses environment variables for configuration. Make sure to set the appropriate API URLs in the frontend and mobile applications so they can communicate with the backend.
-
-For the mobile application, you may need to update the API base URL to match your backend server address, especially if you're running on a physical device or emulator that needs to access the backend over the network.
-
-Database Management
-
-The system uses SQLite for data storage, which means all data is stored in a single file. This makes backup and migration simple. The database schema is managed using Alembic migrations, which allow you to update the database structure as the application evolves.
-
-You can create an admin user using the provided script, which will give you access to the administrative features of the web application.
-
-Security Considerations
-
-The system includes proper authentication using JWT tokens, which provide secure access to protected resources. Passwords are hashed using bcrypt, which is a secure password hashing algorithm.
-
-The system implements role-based access control, ensuring that only administrators can access administrative features while students can only access student-specific functionality.
-
-API Documentation
-
-The backend provides comprehensive API documentation through Swagger UI, which is automatically generated from the FastAPI code. You can access this documentation when the backend is running to understand all available endpoints and their parameters.
-
-The API follows RESTful conventions and includes proper HTTP status codes and error messages. All endpoints include appropriate validation and error handling.
-
-AI Conversation
-
-The AI converstion with perplexity is mentioned in AIConversation.md file.
-
-Development Notes
-
-The system is designed to be easily extensible. New features can be added by extending the existing models and API endpoints. The modular structure makes it easy to maintain and update individual components.
-
-The codebase follows standard practices for each technology stack, making it easy for developers familiar with these technologies to contribute to the project.
-
-Troubleshooting
-
-Common issues include network connectivity problems between the mobile app and backend, especially when running on physical devices. Make sure the API URL is correctly configured and that the backend is accessible from the mobile device.
-
-Database issues are rare with SQLite, but if you encounter problems, you can delete the database file and restart the application to create a fresh database.
-
-For web application issues, check the browser console for error messages and ensure that the backend is running and accessible.
-
-Support and Maintenance
-
-The system is designed to be self-contained and easy to maintain. Regular backups of the SQLite database file are recommended to prevent data loss.
-
-Updates to the system can be performed by updating the code and restarting the services. The modular design makes it easy to update individual components without affecting the others.
-
-The system includes comprehensive logging and error handling, which helps with troubleshooting and monitoring system health.
+You can run the mobile application on an simulator or external emulator device. The app will connect to the backend API to get event data and handle user auth. Make sure the backend is running before starting the mobile app.
