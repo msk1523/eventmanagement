@@ -6,6 +6,13 @@ Project Overview
 
 The system consists of three main components working together to provide a complete event management solution. The backend handles all the business logic and data management, the web application provides administrators with tools to manage events, and the mobile application gives students convenient access to events on their devices.
 
+Trial Accounts
+
+WebApp - (Email) mskmss1516@gmail.com
+        (password) 11112222
+Mobile App(Flutter) - (Email) msk15@gmail.com
+                      (password) 33334444
+
 Project Wireframe
 
 An image of the project's wireframe is attached in this repository with the filename: Wireframe-Web_APP-and-Mobile_APP.png. Go through it for better understanding.
