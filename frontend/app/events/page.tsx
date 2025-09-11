@@ -6,7 +6,8 @@ import Link from 'next/link'
 import Layout from '@/components/layout/Layout'
 import { Event, EventType } from '@/lib/types'
 import { apiGet } from '@/lib/api/client'
-import { CalendarIcon, MapPinIcon, UserGroupIcon, ClockIcon, PlusIcon } from '@heroicons/react/24/outline'
+import { useAuth } from '@/lib/auth/AuthContext'
+import { CalendarIcon, MapPinIcon, UserGroupIcon, ClockIcon, PlusIcon, PencilIcon } from '@heroicons/react/24/outline'
 import { format } from 'date-fns'
 
 export default function EventsPage() {
@@ -14,6 +15,7 @@ export default function EventsPage() {
   const [loading, setLoading] = useState(true)
   const [filter, setFilter] = useState<EventType | 'all'>('all')
   const router = useRouter()
+  const { user } = useAuth()
 
   useEffect(() => {
     fetchEvents()
@@ -201,12 +203,24 @@ export default function EventsPage() {
                       </span>
                     </div>
                     
-                    <Link
-                      href={`/events/${event.id}`}
-                      className="btn-secondary text-sm"
-                    >
-                      View Details
-                    </Link>
+                    <div className="flex items-center space-x-2">
+                      {user?.role === 'admin' && (
+                        <Link
+                          href={`/events/${event.id}/edit`}
+                          className="p-1 text-gray-400 hover:text-gray-600"
+                          title="Edit Event"
+                        >
+                          <PencilIcon className="h-4 w-4" />
+                        </Link>
+                      )}
+                      
+                      <Link
+                        href={`/events/${event.id}`}
+                        className="btn-secondary text-sm"
+                      >
+                        View Details
+                      </Link>
+                    </div>
                   </div>
                 </div>
               </div>

@@ -15,6 +15,7 @@ const eventCreateSchema = z.object({
   title: z.string().min(3, 'Title must be at least 3 characters'),
   description: z.string().optional(),
   event_type: z.enum(['workshop', 'seminar', 'hackathon', 'tech_talk', 'festival', 'sports', 'cultural', 'other']),
+  status: z.enum(['draft', 'published', 'cancelled']).default('published'),
   start_datetime: z.string().min(1, 'Start date and time is required'),
   end_datetime: z.string().min(1, 'End date and time is required'),
   registration_deadline: z.string().optional(),
@@ -65,7 +66,8 @@ export default function CreateEventPage() {
       registration_required: true,
       is_free: true,
       registration_fee: 0,
-      event_type: 'workshop' as EventType
+      event_type: 'workshop' as EventType,
+      status: 'published' as const
     }
   })
 
@@ -202,6 +204,23 @@ export default function CreateEventPage() {
                   </select>
                   {errors.event_type && (
                     <p className="mt-1 text-sm text-red-600">{errors.event_type.message}</p>
+                  )}
+                </div>
+
+                <div>
+                  <label htmlFor="status" className="block text-sm font-medium text-gray-700">
+                    Status *
+                  </label>
+                  <select
+                    {...register('status')}
+                    className="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-primary-500 focus:border-primary-500"
+                  >
+                    <option value="published">Published (Open for Registration)</option>
+                    <option value="draft">Draft (Not Public)</option>
+                    <option value="cancelled">Cancelled</option>
+                  </select>
+                  {errors.status && (
+                    <p className="mt-1 text-sm text-red-600">{errors.status.message}</p>
                   )}
                 </div>
 

@@ -5,10 +5,14 @@ import Constants from 'expo-constants'
 // Get API URL from environment or default to localhost
 const API_BASE_URL = Constants.expoConfig?.extra?.apiUrl || 'http://localhost:8000/api/v1'
 
+// Debug: Log the API URL being used
+console.log('API_BASE_URL:', API_BASE_URL)
+console.log('Constants.expoConfig?.extra?.apiUrl:', Constants.expoConfig?.extra?.apiUrl)
+
 // Create axios instance
 const api: AxiosInstance = axios.create({
   baseURL: API_BASE_URL,
-  timeout: 10000,
+  timeout: 300000, // Increased timeout to 30 seconds
   headers: {
     'Content-Type': 'application/json',
   },

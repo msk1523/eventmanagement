@@ -1,233 +1,105 @@
-# Campus Event Management Platform 🎓
+Campus Event Management System
 
-A comprehensive event management platform built for colleges and universities, featuring a web admin portal, student web interface, and mobile app.
+This is a comprehensive event management platform designed specifically for educational institutions. The system allows administrators to create, manage, and monitor campus events while providing students with an easy way to discover and register for events.
 
-## 🏗️ Architecture
+Project Overview
 
-```
-┌─────────────────┐    REST API    ┌─────────────────┐
-│  Next.js Web    │ ◄──────────────► │  FastAPI        │
-│  Admin Portal   │                 │  Backend        │
-├─────────────────┤                 │                 │
-│  Next.js Web    │ ◄──────────────► │  • JWT Auth     │
-│  Student Portal │                 │  • SQLAlchemy   │
-├─────────────────┤                 │  • PostgreSQL   │
-│  React Native   │ ◄──────────────► │  • OpenAPI      │
-│  Mobile App     │                 │                 │
-└─────────────────┘                 └─────────────────┘
-```
+The system consists of three main components working together to provide a complete event management solution. The backend handles all the business logic and data management, the web application provides administrators with tools to manage events, and the mobile application gives students convenient access to events on their devices.
 
-## 🚀 Features
+Project Wireframe
 
-### Admin Portal (Web)
-- ✅ Event creation and management
-- ✅ Student registration oversight
-- ✅ Attendance tracking
-- ✅ Feedback collection
-- ✅ Analytics and reporting
-- ✅ Event popularity reports
-- ✅ Student participation analytics
+An image of the project's wireframe is attached in this repository with the filename: Wireframe-Web_APP-and-Mobile_APP.png. Go through it for better understanding.
 
-### Student Interface (Web & Mobile)
-- ✅ Browse upcoming events
-- ✅ Event registration
-- ✅ QR code check-in
-- ✅ Feedback submission
-- ✅ Personal event history
-- ✅ Push notifications (mobile)
+Backend System
 
-### Backend API
-- ✅ RESTful API with FastAPI
-- ✅ JWT Authentication
-- ✅ Role-based access control
-- ✅ Database migrations
-- ✅ OpenAPI documentation
-- ✅ Data validation with Pydantic
+The backend is built using FastAPI, a modern Python web framework that provides excellent performance and automatic API documentation. The system uses SQLite as the database, which makes it easy to set up and deploy without requiring a separate database server.
 
-## 📁 Project Structure
+Key features of the backend include user authentication and authorization, event management with different statuses like draft and published, registration tracking, and comprehensive API endpoints for all operations. The system supports different user roles including administrators and students, with appropriate access controls for each role.
 
-```
-campus-event-platform/
-├── backend/              # FastAPI backend
-│   ├── app/
-│   │   ├── models/       # SQLAlchemy models
-│   │   ├── routes/       # API endpoints
-│   │   ├── schemas/      # Pydantic schemas
-│   │   ├── services/     # Business logic
-│   │   └── core/         # Config, auth, database
-│   ├── migrations/       # Alembic migrations
-│   └── requirements.txt
-├── frontend/             # Next.js web application
-│   ├── app/             # App router
-│   ├── components/      # React components
-│   ├── lib/            # Utilities and API calls
-│   └── styles/         # Styling
-├── mobile/              # React Native app
-│   ├── src/
-│   │   ├── components/
-│   │   ├── screens/
-│   │   ├── navigation/
-│   │   └── services/
-└── docker-compose.yml   # Development environment
-```
+The backend includes proper data validation, error handling, and security measures. All API endpoints are documented and can be tested using the built-in Swagger documentation that FastAPI provides automatically.
 
-## 🛠️ Tech Stack
+Web Application
 
-### Backend
-- **FastAPI** - Modern, fast web framework
-- **SQLAlchemy** - ORM for database operations
-- **Alembic** - Database migrations
-- **PostgreSQL** - Production database
-- **SQLite** - Development database
-- **Pydantic** - Data validation
-- **JWT** - Authentication
+The web application is built using Next.js and provides administrators with a complete interface for managing the event management system. Administrators can create new events, edit existing events, view registration statistics, and manage user accounts.
 
-### Frontend (Web)
-- **Next.js 14** - React framework with App Router
-- **TypeScript** - Type safety
-- **Tailwind CSS** - Styling
-- **Shadcn/ui** - UI components
-- **React Hook Form** - Form handling
-- **React Query** - Server state management
+The interface is designed to be intuitive and efficient, allowing administrators to quickly perform common tasks. The system includes features like event status management, where events can be set to draft status during planning and then published when ready for student registration.
 
-### Mobile
-- **React Native** - Cross-platform mobile development
-- **Expo** - Development platform
-- **React Navigation** - Navigation
-- **AsyncStorage** - Local storage
+The web application also includes reporting features that allow administrators to see which events are popular, track student participation, and generate reports for institutional planning purposes.
 
-## 🚀 Quick Start
+Mobile Application
 
-### Prerequisites
-- Node.js 18+
-- Python 3.9+
-- PostgreSQL (for production)
+The mobile application is built using Flutter and provides students with easy access to campus events. Students can browse available events, view detailed information about each event, and register for events they want to attend.
 
-### Development Setup
+The mobile app includes features like digital tickets for registered events, which students can show at event entrances. The app also provides notifications about upcoming events and registration deadlines.
 
-1. **Clone the repository**
-   ```bash
-   git clone <repository-url>
-   cd campus-event-platform
-   ```
+Students can view their registration history and manage their event participation through the mobile application. The interface is designed to be user-friendly and accessible on various mobile devices.
 
-2. **Backend Setup**
-   ```bash
-   cd backend
-   python -m venv venv
-   source venv/bin/activate  # or `venv\Scripts\activate` on Windows
-   pip install -r requirements.txt
-   uvicorn app.main:app --reload --port 8000
-   ```
+Installation and Setup
 
-3. **Frontend Setup**
-   ```bash
-   cd frontend
-   npm install
-   npm run dev
-   ```
+To get the system running, you'll need to set up each component separately. The backend needs Python and the required packages, the web application needs Node.js, and the mobile application needs Flutter development environment.
 
-4. **Mobile Setup**
-   ```bash
-   cd mobile
-   npm install
-   npx expo start
-   ```
+Backend Setup
 
-### Using Docker (Recommended)
+First, navigate to the backend directory and create a virtual environment. This helps keep the project dependencies separate from your system Python installation. Activate the virtual environment and install the required packages using pip.
 
-```bash
-docker-compose up -d
-```
+The system uses SQLite, so no additional database setup is required. The database file will be created automatically when you first run the application. You can initialize the database with some sample data if needed.
 
-This will start:
-- Backend API on http://localhost:8000
-- Frontend web app on http://localhost:3000
-- Database on localhost:5432
+Start the backend server using uvicorn, which is included with FastAPI. The server will run on localhost port 8000 by default. You can access the API documentation at the provided URL to test the endpoints.
 
-## 📚 API Documentation
+Web Application Setup
 
-Once the backend is running, visit:
-- **Swagger UI**: http://localhost:8000/docs
-- **ReDoc**: http://localhost:8000/redoc
+Navigate to the frontend directory and install the required Node.js packages using npm. The application uses Next.js, which provides server-side rendering and other modern web development features.
 
-## 🔐 Authentication
+Start the development server using npm run dev. The web application will be available in your browser at localhost port 3000. You can access the admin interface and start creating events.
 
-The platform uses JWT tokens for authentication with role-based access:
+Mobile Application Setup
 
-- **Admin**: Full access to event management and analytics
-- **Student**: Access to event browsing, registration, and personal data
+Navigate to the flutter_mobile directory and install the Flutter dependencies using flutter pub get. Make sure you have Flutter installed and properly configured on your system.
 
-## 📊 Database Schema
+You can run the mobile application on an emulator or physical device using flutter run. The app will connect to the backend API to fetch event data and handle user authentication.
 
-### Core Models
-- **User**: Students and admins
-- **Event**: Campus events with details
-- **Registration**: Student event registrations
-- **Attendance**: Check-in records
-- **Feedback**: Event feedback and ratings
+Configuration
 
-## 🧪 Testing
+The system uses environment variables for configuration. Make sure to set the appropriate API URLs in the frontend and mobile applications so they can communicate with the backend.
 
-### Backend Tests
-```bash
-cd backend
-pytest
-```
+For the mobile application, you may need to update the API base URL to match your backend server address, especially if you're running on a physical device or emulator that needs to access the backend over the network.
 
-### Frontend Tests
-```bash
-cd frontend
-npm test
-```
+Database Management
 
-## 📱 Mobile App Features
+The system uses SQLite for data storage, which means all data is stored in a single file. This makes backup and migration simple. The database schema is managed using Alembic migrations, which allow you to update the database structure as the application evolves.
 
-- **Cross-platform**: iOS and Android support
-- **Offline support**: Basic functionality works offline
-- **Push notifications**: Event reminders and updates
-- **QR code scanning**: Quick check-in to events
-- **Dark mode**: Automatic theme switching
+You can create an admin user using the provided script, which will give you access to the administrative features of the web application.
 
-## 🚀 Deployment
+Security Considerations
 
-### Backend (Railway/Heroku)
-```bash
-# Set environment variables
-export DATABASE_URL=postgresql://...
-export SECRET_KEY=your-secret-key
+The system includes proper authentication using JWT tokens, which provide secure access to protected resources. Passwords are hashed using bcrypt, which is a secure password hashing algorithm.
 
-# Deploy
-uvicorn app.main:app --host 0.0.0.0 --port $PORT
-```
+The system implements role-based access control, ensuring that only administrators can access administrative features while students can only access student-specific functionality.
 
-### Frontend (Vercel/Netlify)
-```bash
-npm run build
-```
+API Documentation
 
-### Mobile (Expo)
-```bash
-npx expo build:android
-npx expo build:ios
-```
+The backend provides comprehensive API documentation through Swagger UI, which is automatically generated from the FastAPI code. You can access this documentation when the backend is running to understand all available endpoints and their parameters.
 
-## 🤝 Contributing
+The API follows RESTful conventions and includes proper HTTP status codes and error messages. All endpoints include appropriate validation and error handling.
 
-1. Fork the repository
-2. Create a feature branch
-3. Make your changes
-4. Add tests
-5. Submit a pull request
+Development Notes
 
-## 📄 License
+The system is designed to be easily extensible. New features can be added by extending the existing models and API endpoints. The modular structure makes it easy to maintain and update individual components.
 
-MIT License - see LICENSE file for details
+The codebase follows standard practices for each technology stack, making it easy for developers familiar with these technologies to contribute to the project.
 
-## 🙋‍♂️ Support
+Troubleshooting
 
-For questions and support, please open an issue or contact the development team.
+Common issues include network connectivity problems between the mobile app and backend, especially when running on physical devices. Make sure the API URL is correctly configured and that the backend is accessible from the mobile device.
 
----
+Database issues are rare with SQLite, but if you encounter problems, you can delete the database file and restart the application to create a fresh database.
 
-Built with ❤️ for the campus community
+For web application issues, check the browser console for error messages and ensure that the backend is running and accessible.
+
+Support and Maintenance
+
+The system is designed to be self-contained and easy to maintain. Regular backups of the SQLite database file are recommended to prevent data loss.
+
+Updates to the system can be performed by updating the code and restarting the services. The modular design makes it easy to update individual components without affecting the others.
+
+The system includes comprehensive logging and error handling, which helps with troubleshooting and monitoring system health.

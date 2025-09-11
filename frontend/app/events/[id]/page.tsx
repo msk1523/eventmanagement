@@ -107,7 +107,11 @@ export default function EventDetailPage() {
   }
 
   const handleDelete = async () => {
-    if (!confirm('Are you sure you want to delete this event? This action cannot be undone.')) return
+    if (!event) return
+    
+    if (!confirm('Are you sure you want to delete this event? This action cannot be undone.')) {
+      return
+    }
 
     try {
       await apiDelete(`/events/${eventId}`)
@@ -115,9 +119,10 @@ export default function EventDetailPage() {
       router.push('/events')
     } catch (error: any) {
       console.error('Failed to delete event:', error)
-      // Error is handled by API client
+      toast.error('Failed to delete event')
     }
   }
+
 
   const getEventTypeColor = (type: string) => {
     const colors = {

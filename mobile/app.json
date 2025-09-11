@@ -1,7 +1,7 @@
 {
   "expo": {
     "name": "Campus Events",
-    "slug": "campus-events-mobile",
+    "slug": "campus-events-local",
     "version": "1.0.0",
     "orientation": "portrait",
     "userInterfaceStyle": "light",
@@ -21,14 +21,22 @@
       "permissions": [
         "INTERNET",
         "CAMERA"
-      ]
+      ],
+      "usesCleartextTraffic": true,
+      "networkSecurityConfig": "@xml/network_security_config"
     },
     "web": {
       "bundler": "metro"
     },
     "plugins": [],
     "extra": {
-      "apiUrl": "http://192.168.0.220:8000/api/v1"
+      "apiUrl": "http://192.168.0.220:8000/api/v1",
+      "eas": {
+        "projectId": "24e62154-9dfc-45ad-ad59-6bd95082a4d5"
+      }
+    },
+    "packagerOpts": {
+      "config": "metro.config.js"
     }
   }
 }
