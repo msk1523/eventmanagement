@@ -10,7 +10,7 @@ Note - For backend=> direct to 'backend' folder
 
 For WebApp => direct to 'frontend' folder
 
-For Mobile Application => direct to 'flutter_mobile' folder
+For Mobile Application => direct to 'flutter_mobile' folder (Please connect through an simulator or external emulator)
 
 
 
